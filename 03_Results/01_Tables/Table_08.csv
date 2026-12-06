@@ -1,0 +1,15 @@
+,(1) LPM,(2) LPM,(3) LPM,(4) Logit
+PrevPub × Post,0.083,0.084,0.095,0.712
+,(0.016),(0.016),(0.016),(0.130)
+PrevPub,−0.793,−0.790,−0.784,−4.622
+,(0.012),(0.013),(0.012),(0.112)
+Post,−0.004,,,
+,(0.003),,,
+Quarter FE,No,Yes,Yes,Yes
+Category FE,No,Yes,Yes,Yes
+"Controls (price, prior releases)",No,No,Yes,Yes
+OR (PrevPub × Post),,,,2.04
+Observations,"34,330","34,330","34,330","34,330"
+Developer clusters,"14,370","14,370","14,370","14,370"
+R² / Pseudo R²,0.537,0.541,0.546,0.474
+"Pre-period mean, treated",0.153,0.153,0.153,0.153

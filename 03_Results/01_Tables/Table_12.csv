@@ -1,0 +1,13 @@
+,(1) log(1 + reviews),(2) At least 10 reviews,(3) Share of positive reviews
+AI disclosure (development),−0.350,−0.076,−0.042
+,(0.036),(0.010),(0.008)
+Any AI disclosure (separate regression),−0.350,−0.077,−0.046
+,(0.036),(0.009),(0.007)
+Price classes,Yes,Yes,Yes
+Category FE,Yes,Yes,Yes
+Quarter FE,Yes,Yes,Yes
+Observations,"32,995","32,995","16,436"
+Category clusters,51,51,51
+R²,0.218,0.162,0.072
+Share of games with AI disclosure (development),0.129,0.129,0.106
+Mean without AI disclosure,2.672,0.511,0.819

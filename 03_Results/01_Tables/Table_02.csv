@@ -1,0 +1,9 @@
+Step,Games,Developers
+Games in the base dataset,"125,855",
+Released between January 2018 and December 2025,"106,467","61,356"
+"Without playtest entries (−8,125)","98,342","61,349"
+Without games that list no developer (−247),"98,095","61,349"
+"Without games published within the same publishing group (−1,002)","97,093","61,150"
+"With a primary tag (−6,559)","90,534","58,889"
+"Repeat releases only (−55,063 first releases)","35,471","14,585"
+"Without releases in Q4 2022 (−1,141)","34,330","14,370"

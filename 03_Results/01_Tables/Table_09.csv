@@ -1,0 +1,18 @@
+,(1) Without controls,(2) With controls,Releases,Developers
+Main estimate,0.083 (0.016),0.095 (0.016),"34,330","14,370"
+Panel A: Samples,,,,
+Without prolific developers,0.086 (0.013),0.096 (0.013),"30,896","14,342"
+Without releases on the same day as the previous game,0.090 (0.016),0.104 (0.016),"32,824","14,238"
+Next game within two years of the previous game,0.066 (0.017),0.073 (0.017),"27,193","10,412"
+Developers with a first release before 2023,0.100 (0.017),0.113 (0.017),"27,916","10,562"
+Previous game released before 2023,0.184 (0.018),0.190 (0.018),"21,905","10,546"
+Previous publisher still active,0.076 (0.016),0.090 (0.016),"33,540","14,125"
+Including games without a primary tag,0.068 (0.015),–,"38,263","15,135"
+Panel B: Definition of self-publishing,,,,
+Strict definition (name match only),0.062 (0.012),0.068 (0.012),"34,330","14,370"
+Broad definition (own labels from all releases),0.080 (0.014),0.092 (0.015),"34,330","14,370"
+Outcome part 1: developer listed as publisher,0.070 (0.016),0.080 (0.016),"34,330","14,370"
+Outcome part 2: own label,0.013 (0.008),0.015 (0.007),"34,330","14,370"
+Panel C: Period and trends,,,,
+2024–2025 vs. 2018–2022 (2023 excluded),0.107 (0.017),0.119 (0.017),"30,493","13,416"
+"Group-specific linear trend, 2018–2025",0.023 (0.027),0.022 (0.027),"34,330","14,370"

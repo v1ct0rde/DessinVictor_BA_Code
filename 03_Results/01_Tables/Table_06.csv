@@ -1,0 +1,10 @@
+,(1) LPM,(2) LPM,(3) LPM,(4) Logit
+Post,0.030,0.033,0.041,0.360
+,(0.005),(0.005),(0.005),(0.038)
+Category FE,No,No,Yes,Yes
+Price controls,No,No,Yes,Yes
+OR (Post),,,,1.43
+Observations,"83,933","78,400","78,400","78,393"
+Developer clusters,"54,855","52,827","52,827","52,826"
+R² / Pseudo R²,0.002,0.002,0.030,0.036
+Pre-period mean,0.848,0.847,0.847,0.847

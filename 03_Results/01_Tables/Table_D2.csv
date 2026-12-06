@@ -1,0 +1,15 @@
+,Same publisher,Different publisher,All with a publisher,Self-published
+Panel A: Next game released before 2023,,,,
+Releases,"2,232",384,"2,616",471
+"Median reviews, next game",11,80,13,21
+"Median reviews, previous game",11,52.5,13,29
+Change in log(1 + reviews),−0.05 (0.02),0.42 (0.10),0.02 (0.02),−0.27 (0.11)
+"Positive reviews, at least 10 reviews (%)",80.1,79.6,80.0,81.0
+"t (positive reviews, self-published vs. all with a publisher)",,,,0.98
+Panel B: Next game released 2023–2025,,,,
+Releases,"1,630",457,"2,087",614
+"Median reviews, next game",31,144,45,42
+"Median reviews, previous game",33,117,46,70.5
+Change in log(1 + reviews),−0.08 (0.03),0.18 (0.09),−0.02 (0.03),−0.57 (0.09)
+"Positive reviews, at least 10 reviews (%)",79.6,78.7,79.4,81.6
+"t (positive reviews, self-published vs. all with a publisher)",,,,2.68

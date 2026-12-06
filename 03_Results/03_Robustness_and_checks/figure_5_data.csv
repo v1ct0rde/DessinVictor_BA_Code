@@ -1,0 +1,17 @@
+year,mode,median,n,complete_share
+2018,publisher-backed,15.0,1056,1.0
+2018,self-published,8.0,6270,1.0
+2019,publisher-backed,22.0,1131,1.0
+2019,self-published,7.0,6046,1.0
+2020,publisher-backed,32.0,1340,1.0
+2020,self-published,8.0,7304,1.0
+2021,publisher-backed,25.0,1538,1.0
+2021,self-published,8.0,8731,1.0
+2022,publisher-backed,35.0,1710,1.0
+2022,self-published,9.0,9515,1.0
+2023,publisher-backed,41.0,1897,1.0
+2023,self-published,8.0,11263,1.0
+2024,publisher-backed,58.0,2206,1.0
+2024,self-published,8.0,15624,1.0
+2025,publisher-backed,65.0,2213,0.8390177989003821
+2025,self-published,7.0,15794,0.8390177989003821

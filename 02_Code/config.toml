@@ -1,0 +1,77 @@
+# All definitions used by the code. Change them here, not in the scripts.
+# Paths are relative to the submission folder (the parent of 02_Code).
+
+[paths]
+base_dataset = "01_Data/01_Raw/01_Base_dataset/games.csv"
+store_collection = "01_Data/01_Raw/02_Steam_store_collection"
+analysis_table = "01_Data/02_Analysis_table/analysis_table.csv.gz"
+tables = "03_Results/01_Tables"
+figures = "03_Results/02_Figures"
+results = "03_Results/03_Robustness_and_checks"
+# Working folders of the data collection (not included in the submission: raw responses are ~5 GB)
+raw_cache = "01_Data/00_Collection_work/raw"
+scrape_parts = "01_Data/00_Collection_work/parts"
+
+[collection]
+# Store collection, 5-7 November 2026. Public endpoints, no credentials needed.
+user_agent = "BA-thesis-research-scraper/0.1 (bachelor thesis on Steam self-publishing)"
+min_interval = 0.5              # seconds between requests: store pages and review histograms
+min_interval_fallback = 0.75    # after the first HTTP 429 on an endpoint
+min_interval_appdetails = 1.5   # appdetails throttles above ~40 requests per minute
+min_interval_applist = 1.5      # store search pages
+max_retries = 5
+backoff_base = 10               # seconds; doubled per retry, capped at max_backoff
+max_backoff = 300
+chunk_size = 500                # parsed rows are written every 500 games (resume unit)
+breaker_streak = 20             # consecutive failed items -> pause
+breaker_pause_min = 30
+breaker_max_trips = 3           # then stop; a restart resumes
+search_old_pages_stop = 3       # store search: stop after 3 pages older than new_games_since
+
+[dates]
+sample_start = "2018-01-01"
+sample_end = "2025-12-31"
+ai_diffusion_quarter = "2022Q4"  # ChatGPT, 30 Nov 2022; this quarter is dropped from the pooled DiD
+post_start = "2023-01-01"        # DiD: Post = 1 from 2023 Q1
+pre_years = [2018, 2022]         # descriptive comparison (H0, Chapter 7): 2018-2022 vs 2024-2025
+post_years = [2024, 2025]
+transition_year = 2023
+new_games_since = "2026-03-01"   # the base dataset ends here; later releases come from appdetails
+data_collection_end = "2026-11-07"  # first-year review window complete if release + 12 months <= this date
+
+[publishing]
+fuzzy_threshold = 90             # string similarity (0-100) for "similar name"
+prefix_min_chars = 5             # common beginning of at least five characters counts as a match
+large_publisher_top_share = 0.05 # same publishing group: publisher among the largest 5% (by releases 2018-2025)
+
+[categories]
+meta = ["Indie", "Early Access", "Free To Play", "Free to Play"]   # never a primary tag or genre
+content_genres = ["Action", "Adventure", "Casual", "RPG", "Simulation", "Strategy", "Sports",
+                  "Racing", "Massively Multiplayer"]
+n_tags = 50                      # the 50 most frequent primary tags; all others -> "Other"
+
+[price_bins]
+edges = [0, 0.01, 5, 10, 20, 1e9]    # free | <5 | 5-<10 | 10-<20 | >=20 USD
+labels = ["free", "lt5", "5to10", "10to20", "ge20"]
+reference = "lt5"
+
+[prior_bins]
+edges = [-1, 0, 1, 2, 5, 10, 1e9]    # prior releases: 0 | 1 | 2 | 3-5 | 6-10 | >10
+labels = ["0", "1", "2", "3-5", "6-10", ">10"]
+reference = "1"
+
+[checks]
+prolific_per_year = 10           # prolific developer: more than 10 releases in one calendar year
+next_game_within_days = 730      # robustness: next game within two years
+publisher_active_days = 365      # previous publisher still active: released another developer's game in the year before
+success_reviews = 100            # previous game "successful": at least 100 first-year reviews
+min_reviews_rating = 10          # share of positive reviews only for games with at least 10 reviews
+
+[ai]
+# Development-side AI disclosure: any of these flags (store/marketing assets alone do not count)
+dev_flags = ["ai_art", "ai_audio", "ai_text_writing", "ai_code", "ai_translation"]
+
+[figures]
+font = ["Times New Roman", "Liberation Serif", "TeX Gyre Termes"]
+width_cm = 15
+height_cm = 7

@@ -1,0 +1,14 @@
+Variable,Coefficient,Standard error,Releases
+"Price class (reference: below USD 5, 20,089 releases)",,,
+Free,0.022,0.005,"3,992"
+USD 5 to below 10,−0.036,0.005,"6,015"
+USD 10 to below 20,−0.080,0.008,"3,054"
+USD 20 and above,−0.064,0.015,"1,180"
+"Prior releases (reference: 1, 12,638 releases)",,,
+0 (released on the same day as the previous game),−0.011,0.014,390
+2,0.005,0.005,"5,516"
+3–5,0.003,0.004,"6,526"
+6–10,0.003,0.005,"3,535"
+More than 10,0.012,0.007,"5,725"
+Quarter fixed effects,31,,
+Category fixed effects,51,,

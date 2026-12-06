@@ -1,0 +1,17 @@
+,Before,After,Difference,t
+"Panel A: Publishers on Steam, 2018–2022 vs. 2024–2025",,,,
+Active publishers per year,402,758,+356,–
+Publisher-backed games per year,"1,355","2,402","+1,047",–
+Games per publisher and year,3.20,3.05,−0.15,−0.94
+Developers per publisher and year,2.43,2.64,+0.21,1.95
+Developer studios per publisher-backed game,1.12,1.15,+0.03,2.70
+Publisher-backed games that are first releases (%),45.0,50.5,+5.5,5.87
+Panel B: Next game after a publisher-backed game (%),,,,
+Same publisher,72.3,59.8,−12.5,−5.54
+Different publisher,12.4,17.0,+4.6,3.55
+Self-published,15.3,23.2,+7.9,5.33
+Previous publisher still active (% of self-published next games),74.7,75.2,+0.4,0.15
+Panel C: Self-published next game by success of the previous game (%),,,,
+Previous game with fewer than 100 first-year reviews,14.3,21.7,+7.4,3.78
+Previous game with at least 100 first-year reviews,17.8,25.4,+7.5,4.08
+Difference in the change,,,+0.1,0.05

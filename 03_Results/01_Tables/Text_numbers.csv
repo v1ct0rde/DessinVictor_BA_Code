@@ -1,0 +1,71 @@
+section,description,value
+4.1,Games released in 2024 with an AI disclosure (% of retrieved store pages),11.2
+4.1,Games released in 2025 with an AI disclosure (% of retrieved store pages),20.3
+4.2,Store page retrieved (% of main sample),92.9
+4.2,"Self-published, games without a primary tag (%)",85.8
+4.2,"Self-published, games with a primary tag (%)",86.1
+4.2,Developers with exactly one release 2018-2025 (%),78.0
+4.2,DiD sample: releases per developer,2.4
+4.2,"DiD sample: releases by prolific developers (>10 releases in a year, %)",10.0
+4.3,"Releases on the same day as the developer's previous game (DiD sample, ordered by appid)",1506.0
+4.3,Developer listed as publisher or no publisher listed (%),76.7
+4.3,"Same firm, written differently (normalized or similar name, %)",1.8
+4.4,"Median price (USD), main sample",2.88
+4.4,First releases (% of main sample),59.0
+4.4,Quarterly self-published share 2018-2022: minimum (%),83.4
+4.4,Quarterly self-published share 2018-2022: maximum (%),87.1
+4.4,Quarterly self-published share 2024-2025: minimum (%),86.8
+4.4,Quarterly self-published share 2024-2025: maximum (%),88.8
+4.4,Self-published share 2024-2025 minus 2018-2022 (pp),3.0
+4.4,"  SE, clustered by developer (pp)",0.5
+4.4,Releases in 2018,7326.0
+4.4,Releases in 2025,21462.0
+4.4,Releases 2024-2025 by developers whose first game was released in 2023 or later (%),78.0
+4.4,"Figure 2: yearly self-published share after a self-published game, 2018-2025: minimum (%)",93.9
+4.4,"Figure 2: yearly self-published share after a self-published game, 2018-2025: maximum (%)",95.5
+4.4,"Figure 2: yearly self-published share after a publisher-backed game, 2018-2022: minimum (%)",14.4
+4.4,"Figure 2: yearly self-published share after a publisher-backed game, 2018-2022: maximum (%)",15.6
+4.4,"Figure 2: self-published share after a publisher-backed game, 2023 (%)",17.9
+4.4,"Figure 2: self-published share after a publisher-backed game, 2024 (%)",25.0
+4.4,"Figure 2: self-published share after a publisher-backed game, 2025 (%)",26.1
+5.3,Treated post-period games whose previous game was released in 2023 or later (%),61.0
+5.2,"Comparison group, self-published share before 2023 (%)",94.6
+5.3,"Event study, 2018-2021 coefficients: minimum (pp)",-1.6
+5.3,"Event study, 2018-2021 coefficients: maximum (pp)",0.6
+5.3,"Joint test 2018-2021, without controls (p)",0.87
+5.3,"Joint test 2018-2021, with controls (p)",0.72
+5.3,Event study SEs: minimum (pp),2.1
+5.3,Event study SEs: maximum (pp),2.5
+6.1,Self-published share of games 2024-2025 by developers who entered in 2023 or later (%),89.7
+6.1,Developers with releases in both periods (identified by developer key),4473.0
+6.1,  their self-published share 2018-2022 (%),82.5
+6.1,  their self-published share 2024-2025 (%),81.6
+6.2,Table 8 (1): 95% CI lower bound (pp),5.2
+6.2,Table 8 (1): 95% CI upper bound (pp),11.3
+6.2,"Table 8 (4): odds ratio, 95% CI lower bound",1.58
+6.2,"Table 8 (4): odds ratio, 95% CI upper bound",2.63
+6.3,Event study 2023: 95% CI lower bound (pp),-1.6
+6.3,Event study 2023: 95% CI upper bound (pp),6.9
+6.3,Event study 2024: 95% CI lower bound (pp),4.6
+6.3,Event study 2024: 95% CI upper bound (pp),13.8
+6.3,Event study 2025: 95% CI lower bound (pp),6.4
+6.3,Event study 2025: 95% CI upper bound (pp),15.3
+6.4.2,Third-party publishers active in 2018,306.0
+6.4.2,Third-party publishers active in 2022,504.0
+6.4.2,Third-party publishers active in 2025,824.0
+6.4.2,Publisher-backed games in 2022,1710.0
+6.4.2,Publisher-backed games in 2025,2597.0
+7,Games 2024-2025 with a complete first year (%),91.2
+7.1,"Primary tag Horror, pre (% of games with a primary tag)",1.5
+7.1,"Primary tag outside the 50 largest categories, pre (%)",16.2
+7.1,"Primary tag Horror, post (% of games with a primary tag)",3.1
+7.1,"Primary tag outside the 50 largest categories, post (%)",19.9
+7.1,First releases: supported languages 2018-2022,3.0
+7.1,First releases: supported languages 2024-2025,3.7
+7.2,"Positive reviews, games with at least 10 reviews: t (2024-2025 vs 2018-2022)",9.5
+7.3,"Supported languages, games with an AI disclosure",5.0
+7.3,"Supported languages, games without an AI disclosure",4.1
+7.3,AI disclosure (development) and first-year reviews: exp(coef) - 1 (%),-30.0
+7.4,"Self-published after a publisher-backed game: change in log reviews, 2023-2025 minus before (thesis: -0.27)",-0.3
+7.4,  SE (independent periods),0.14
+7.4,Self-published after a publisher-backed game 2023-2025: exp(mean change) - 1 (%),-44.0
