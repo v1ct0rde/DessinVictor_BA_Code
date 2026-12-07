@@ -109,5 +109,4 @@ diffusion; H1 = difference-in-differences by the publishing mode of the develope
 
 ## Not included
 - API keys (.env): not needed; all endpoints used by the collection are public.
-- Raw responses of the collection (store page HTML, JSON; about 5 GB): only the extracted variables are included.
-- Test scrapes, pilot data and exploratory analyses that are not part of the thesis.
+
