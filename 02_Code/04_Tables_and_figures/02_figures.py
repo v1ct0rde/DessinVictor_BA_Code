@@ -1,4 +1,4 @@
-"""Thesis Figures 1-6 from the results of 02_Code/03_Analysis -> 03_Results/02_Figures/Figure_N.{svg,pdf,png}
+"""Thesis Figures 1-6 from the results of 02_Code/03_Analysis -> 03_Results/02_Figures/Figure_N.png
 Style: Times, 15 x 7 cm, light horizontal grid, error bars with caps, blue = main series, grey = comparison series;
 dashed vertical line = start of AI diffusion, light band = transition year 2023."""
 import sys
@@ -49,7 +49,7 @@ def eb(ax, x, y, lo, hi, col, mk="o", label=None, line=False, ms=5):
 
 def save(fig, name):
     fig.tight_layout()
-    for e in ["svg", "pdf", "png"]:
+    for e in ["png"]:
         fig.savefig(OUT / f"{name}.{e}", dpi=300, facecolor="white")
     plt.close(fig)
     print("wrote", name)

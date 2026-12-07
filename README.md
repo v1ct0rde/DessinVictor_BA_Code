@@ -23,7 +23,7 @@ Bachelor's thesis, Victor Jonathan Dessin, ISTO, LMU Munich. Supervisor: Sophia 
   run_all.py, requirements.txt
 03_Results/
   01_Tables/           Table_02.csv ... Table_D3.csv (layout and rounding as in the thesis), Text_numbers.csv
-  02_Figures/          Figure_1 ... Figure_6 (.svg, .pdf, .png)
+  02_Figures/          Figure_1 ... Figure_6 (.png)
   03_Robustness_and_checks/  unrounded results behind every table and figure (table_XX.csv, figure_X_data.csv)
 04_Thesis/             final PDF
 ```
