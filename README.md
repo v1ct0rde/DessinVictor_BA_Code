@@ -96,16 +96,10 @@ All formatted tables are produced by `04_Tables_and_figures/01_tables.py` from t
 diffusion; H1 = difference-in-differences by the publishing mode of the developer's previous game.
 
 ## Notes on the results
-- Table 6, column (4): the logit was estimated on the 78,393 games that also have a price class and a known
-  number of prior releases (columns 2 and 3: 78,400), with 52,826 developer clusters (the thesis prints 52,827).
-- Developers with releases in both periods (Section 6.1): 4,473 identified developers; counting the few games
-  without a developer key as one more developer gives 4,474.
-- Section 7.4: the change in log reviews of self-published games after a publisher-backed game, 2023-2025 minus
-  before 2023, is −0.30 (SE 0.14) (Text_numbers.csv); the thesis text prints −0.27.
-- Table D1: Action share of self-published games 2018-2022 is 28.747% (thesis: 28.8) and positive reviews of
-  first releases 2024-2025 are 80.850% (thesis: 80.8); the tables here round half up.
-- Table C (thesis label) is written as Table_C1.csv. Publisher names that pandas reads as missing ("None", "N/A",
-  "NA", "null") count as one publisher in Table C / Table 10, Panel A, as in the thesis.
+- Table 6, column (4): the logit is estimated on the 78,393 games that also have a price class and a known
+  number of prior releases (columns 2 and 3: 78,400), with 52,826 developer clusters.
+- Table C1: publisher names that pandas reads as missing ("None", "N/A", "NA", "null") count as one publisher
+  in Table C1 and Table 10, Panel A.
 
 ## Not included
 - API keys (.env): not needed; all endpoints used by the collection are public.

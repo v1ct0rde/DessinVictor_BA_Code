@@ -121,7 +121,7 @@ t12 = pd.read_csv(R / "table_12.csv")
 add("7.3", "AI disclosure (development) and first-year reviews: exp(coef) - 1 (%)", 100 * (np.exp(t12.coef[0]) - 1), 0)
 d2 = pd.read_csv(R / "table_D2.csv").set_index(["post", "group"])
 sp0, sp1 = d2.loc[(0.0, "self_published")], d2.loc[(1.0, "self_published")]
-add("7.4", "Self-published after a publisher-backed game: change in log reviews, 2023-2025 minus before (thesis: -0.27)", sp1.mean_dlog - sp0.mean_dlog, 2)
+add("7.4", "Self-published after a publisher-backed game: change in log reviews, 2023-2025 minus before", sp1.mean_dlog - sp0.mean_dlog, 2)
 add("7.4", "  SE (independent periods)", np.hypot(sp1.se_dlog, sp0.se_dlog), 2)
 add("7.4", "Self-published after a publisher-backed game 2023-2025: exp(mean change) - 1 (%)", 100 * (np.exp(sp1.mean_dlog) - 1), 0)
 
