@@ -89,14 +89,13 @@ def apply_own_label(strict_class, pub, own_labels):
 
 def own_labels_broad(devs, pubs):
     """Broad definition: publishers whose games (all years, later ones included) all share a developer."""
-    common, n = {}, Counter()
+    common = {}
     for d, p in zip(devs, pubs):
         dk = keys(d)
         if not dk:
             continue
         for pk in keys(p):
             common[pk] = dk if pk not in common else common[pk] & dk
-            n[pk] += 1
     return {k for k, v in common.items() if v}
 
 
