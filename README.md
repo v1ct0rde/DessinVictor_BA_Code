@@ -48,7 +48,7 @@ Run order (each script can also be run on its own from its folder, in this order
 | 1 | 01_Collection/01_scrape.py | Steam store -> response cache and parsed part files (not included; not needed to reproduce) |
 | 2 | 01_Collection/02_export.py | response cache -> 01_Data/01_Raw/02_Steam_store_collection/*.csv.gz |
 | 3 | 02_Preparation/01_build_analysis_table.py | games.csv + store collection -> 01_Data/02_Analysis_table/analysis_table.csv.gz |
-| 4 | 03_Analysis/01_sample_and_descriptives.py ... 08_text_numbers.py | analysis table -> 03_Results/03_Robustness_and_checks |
+| 4 | 03_Analysis/01_sample_and_descriptives.py ... 09_sensitivity_checks.py | analysis table -> 03_Results/03_Robustness_and_checks |
 | 5 | 04_Tables_and_figures/01_tables.py, 02_figures.py | results -> 03_Results/01_Tables, 02_Figures |
 
 Steps 1 and 2 are documented for completeness. The collection sent about 250,000 requests over two days;
@@ -83,12 +83,12 @@ for the thesis on every column and row.
 | Table D1 | 03_Analysis/07_exploratory.py | 01_Tables/Table_D1.csv |
 | Table D2 | 03_Analysis/07_exploratory.py | 01_Tables/Table_D2.csv |
 | Table D3 | 03_Analysis/07_exploratory.py | 01_Tables/Table_D3.csv |
-| Figure 1 | 03_Analysis/01_sample_and_descriptives.py (data), 04_Tables_and_figures/02_figures.py | 02_Figures/Figure_1.* |
-| Figure 2 | 03_Analysis/01_sample_and_descriptives.py (data), 04_Tables_and_figures/02_figures.py | 02_Figures/Figure_2.* |
-| Figure 3 | 03_Analysis/01_sample_and_descriptives.py (data), 04_Tables_and_figures/02_figures.py | 02_Figures/Figure_3.* |
-| Figure 4 | 03_Analysis/04_h1_event_study.py (data), 04_Tables_and_figures/02_figures.py | 02_Figures/Figure_4.* |
-| Figure 5 | 03_Analysis/07_exploratory.py (data), 04_Tables_and_figures/02_figures.py | 02_Figures/Figure_5.* |
-| Figure 6 | 03_Analysis/07_exploratory.py (data), 04_Tables_and_figures/02_figures.py | 02_Figures/Figure_6.* |
+| Figure 1 | 03_Analysis/01_sample_and_descriptives.py (data), 04_Tables_and_figures/02_figures.py | 02_Figures/Figure_1.png |
+| Figure 2 | 03_Analysis/01_sample_and_descriptives.py (data), 04_Tables_and_figures/02_figures.py | 02_Figures/Figure_2.png |
+| Figure 3 | 03_Analysis/01_sample_and_descriptives.py (data), 04_Tables_and_figures/02_figures.py | 02_Figures/Figure_3.png |
+| Figure 4 | 03_Analysis/04_h1_event_study.py (data), 04_Tables_and_figures/02_figures.py | 02_Figures/Figure_4.png |
+| Figure 5 | 03_Analysis/07_exploratory.py (data), 04_Tables_and_figures/02_figures.py | 02_Figures/Figure_5.png |
+| Figure 6 | 03_Analysis/07_exploratory.py (data), 04_Tables_and_figures/02_figures.py | 02_Figures/Figure_6.png |
 | Numbers in the text | 03_Analysis/08_text_numbers.py | 01_Tables/Text_numbers.csv |
 
 All formatted tables are produced by `04_Tables_and_figures/01_tables.py` from the files in
@@ -100,6 +100,34 @@ diffusion; H1 = difference-in-differences by the publishing mode of the develope
   number of prior releases (columns 2 and 3: 78,400), with 52,826 developer clusters.
 - Table C1: publisher names that pandas reads as missing ("None", "N/A", "NA", "null") count as one publisher
   in Table C1 and Table 10, Panel A.
+
+## Definitions as implemented (02_Preparation/rules.py)
+- Own label (main definition, `own_labels_at_release`): a publisher name that name matching classifies as
+  third party counts as the developer's own label for a game if, among the publisher's strictly earlier
+  non-playtest releases (same-day releases do not count), either there is none, or the set of developers listed on
+  *all* of these earlier releases (their intersection) contains at least one developer of the current game.
+  Developer and publisher names are compared as case- and punctuation-insensitive keys. If only some of several
+  publishers are own labels, the game is co-published.
+- Name matching (`same_studio`): normalised names (generic words such as "Studio", "Games" removed) score 100 if
+  the shorter one has at least five characters and is the beginning of the other; otherwise the maximum of
+  RapidFuzz ratio and token-set ratio; a score of at least 90 counts as the same studio.
+- Same publishing group (`in_house_group`): normalised/fuzzy name match or co-published, and the publisher is among
+  the largest 5% of publishers with a third-party game by number of releases 2018-2025.
+
+## Additional sensitivity and validation checks
+Not reported in the thesis tables; they change no definition, default or thesis result.
+
+| Check | Script | Output (03_Results/) |
+|---|---|---|
+| Own label: each earlier release shares >= 1 developer with the current game (instead of the intersection) | 03_Analysis/09_sensitivity_checks.py | 01_Tables/Table_robust_own_label_alt.csv |
+| Same publishing group with publisher counts and threshold from 2018-2022 only | 03_Analysis/09_sensitivity_checks.py | 01_Tables/Table_robust_inhouse_pre2023.csv |
+| Name matching without the five-character prefix rule; pairs matched only by that rule | 03_Analysis/09_sensitivity_checks.py | 01_Tables/Table_robust_no_prefix_rule.csv, validation_prefix_matches.csv |
+| Without games (or previous games) with more than one listed developer | 03_Analysis/09_sensitivity_checks.py | 01_Tables/Table_robust_multidev.csv |
+| Counts behind all of the above, developer-identity splitting, review-window coverage and truncation | 03_Analysis/09_sensitivity_checks.py | 03_Robustness_and_checks/sensitivity_checks_report.txt |
+| Missing key fields, release-date range, classification shares (printed; asserts) | 02_Preparation/01_build_analysis_table.py (`validation_report`) | console output of `run_all.py --rebuild` |
+
+Each table row reports the PrevPub x Post coefficient without controls (Table 8, column 1) and with quarter and
+category fixed effects, price and prior-release classes (column 3), SEs clustered by developer, N and developers.
 
 ## Not included
 - API keys (.env): not needed; all endpoints used by the collection are public.

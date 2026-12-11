@@ -126,6 +126,26 @@ def add_reviews(t):
     t["reviews_window_complete"] = t.release_date + pd.DateOffset(years=1) <= pd.Timestamp(D["data_collection_end"])
 
 
+def validation_report(t):
+    """Printed plausibility checks on the finished table (read only; nothing in the table is changed)."""
+    sample = t[~t.is_playtest & t.release_year.between(2018, 2025)]
+    print("validation (releases 2018-2025, no playtests):", len(sample), "games")
+    for c in ["developer", "publisher", "release_date", "price_usd", "primary_tag", "self_pub_main", "dev_key"]:
+        missing = sample[c].isna() | (sample[c].astype(str).str.strip() == "")
+        print(f"  missing {c:15s} {missing.mean():6.2%}")
+    assert sample.release_date.between(D["sample_start"], D["sample_end"]).all()
+    late = t[t.release_date > pd.Timestamp(D["data_collection_end"])]
+    # a base-dataset entry can carry a planned (future) date; such games are outside the sample and come
+    # after every sample game, so they never act as an earlier release
+    print(f"  release dates {t.release_date.min().date()} to {t.release_date.max().date()}; missing "
+          f"{t.release_date.isna().sum()}; after data collection end: {len(late)} {late.appid.tolist()}")
+    shares = sample.pub_class_main.value_counts(normalize=True)
+    print("  publishing classes (main):", ", ".join(f"{k} {v:.1%}" for k, v in shares.items()))
+    print(f"  self-published share: strict {sample.self_pub_strict.mean():.1%}, main {sample.self_pub_main.mean():.1%}, "
+          f"broad {sample.self_pub_broad.mean():.1%}; in-house group {sample.in_house_group.mean():.1%}")
+    assert sample.self_pub_main.dropna().between(0, 1).all() and (sample.price_usd.dropna() >= 0).all()
+
+
 def main():
     t = universe()
     t["is_playtest"] = t.name.map(is_playtest)
@@ -148,6 +168,7 @@ def main():
     assert t.appid.is_unique
     s = t.dropna(subset=["self_pub_strict"])   # self-publishing can only grow from strict to main / broad
     assert (s.self_pub_main >= s.self_pub_strict).all() and (s.self_pub_broad >= s.self_pub_strict).all()
+    validation_report(t)
     out = path("analysis_table")
     out.parent.mkdir(parents=True, exist_ok=True)
     t.to_csv(out, index=False, date_format="%Y-%m-%d")

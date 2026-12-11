@@ -6,6 +6,13 @@
                   sorted by developer, release date and appid
   event-study     tagged repeat releases (35,471); DiD sample: without 2022 Q4 (34,330)
 SEs are clustered by developer (cl = dev_key id) unless stated otherwise.
+
+Short column names used in the samples (kept short because they appear in formulas and result files):
+  y      self-published (0/1) under the chosen definition     pp    PrevPub: previous game publisher-backed (1 - prev_y)
+  post   release from 2023 Q1 (0/1)                           t     linear time in years, 0 = mid-2022
+  q      release quarter (fixed effect)                       yr    release year
+  nb     prior-release class (0 | 1 | 2 | 3-5 | 6-10 | >10)   cl    developer cluster id
+  m      main sample, s = event-study / DiD sample (in the scripts)
 """
 import sys
 import warnings
@@ -19,7 +26,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from names import keys  # noqa: E402
 from settings import CFG, path  # noqa: E402,F401
 
-warnings.filterwarnings("ignore")
+# Only warning seen in a full run (pandas 3.1 / pyfixest 0.60): pyfixest internally calls reset_index / drop /
+# rename with inplace=True, which pandas 3.1 marks as deprecated (PDEP-8). It is a notice about a future pandas
+# version, raised inside pyfixest, and does not affect any estimate. All other warnings stay visible.
+warnings.filterwarnings("ignore", category=pd.errors.Pandas4Warning, module=r"pyfixest\.",
+                        message=r"The inplace keyword in (DataFrame|Series)\.\w+ is deprecated")
 D = CFG["dates"]
 PRE, POST = D["pre_years"], D["post_years"]
 POST_Q = pd.Timestamp(D["post_start"]).to_period("Q").strftime("%YQ%q")   # "2023Q1"

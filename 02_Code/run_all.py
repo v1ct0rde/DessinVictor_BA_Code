@@ -15,7 +15,8 @@ CODE = Path(__file__).resolve().parent
 STEPS = {
     "02_Preparation": ["01_build_analysis_table.py"],
     "03_Analysis": ["01_sample_and_descriptives.py", "02_h0.py", "03_h1_did.py", "04_h1_event_study.py",
-                    "05_robustness.py", "06_publisher_checks.py", "07_exploratory.py", "08_text_numbers.py"],
+                    "05_robustness.py", "06_publisher_checks.py", "07_exploratory.py", "08_text_numbers.py",
+                    "09_sensitivity_checks.py"],
     "04_Tables_and_figures": ["01_tables.py", "02_figures.py"],
 }
 

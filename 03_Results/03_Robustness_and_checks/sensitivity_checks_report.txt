@@ -1,0 +1,33 @@
+baseline DiD sample: 34330 releases, 14370 developers; A = 0.0828 (0.0156), B = 0.0951 (0.0158)
+recomputed pub_class_main / in_house_group identical to the analysis table (threshold 44)
+
+[own label] alternative: each earlier release shares >= 1 developer with the current game
+games classified differently: 3 (all years); self-published changes: 3; threshold 44
+  of these in the baseline DiD sample (34,330): 3
+  class transitions: {('third_party', 'exclusive_label'): np.int64(3)}
+  alt DiD sample 34330 releases; entering 0, leaving 0, y changed for 3
+
+[in-house] publisher counts and large-publisher threshold from releases 2018-2022
+threshold: 44 releases (2018-2025) -> 32 releases (2018-2022)
+in_house_group changes (all games): 633; in the 2018-2025 main-sample universe: 491 games (3 newly excluded, 488 newly included), 180 developers
+DiD sample: 34330 -> 34578 releases; 254 releases change status, 79 developers
+
+[prefix rule] same_studio() without the common-beginning rule
+name-matching class changes without prefix rule: 101 games ({('co_published', 'third_party'): np.int64(3), ('fuzzy_self', 'co_published'): np.int64(2), ('fuzzy_self', 'third_party'): np.int64(96)})
+self-published only because of the prefix rule (main definition): 4 games, 1 in 2018-2025, 0 in the DiD sample; (threshold without prefix rule: 44)
+developer-publisher pairs matched only by the prefix rule: 72 pairs, 101 games
+DiD sample without prefix rule: 34330 releases
+
+[multi-developer]
+  Only games with one listed developer: n = 31901
+  Only games whose previous game had one listed developer: n = 31965
+  Both (game and previous game one developer): n = 30905
+  multi-developer games in DiD sample: 2429; previous game multi-developer: 2365
+  non-first developer mentions: 12943 (9725 keys); keys that are also a first-listed developer elsewhere: 1894 keys, 3475 mentions; of these keys in the DiD sample: 845 of 14370 developers
+
+[reviews] window: histogram bins dated from release - 1 month to < release + 12 months
+  histogram rows 2729193; games 127257; rollup per game {'week': 65822, 'month': 61435} (no game mixes monthly and weekly bins, so no double counting); last bin 2026-11-07
+  month: 53492 games; bins in window min/p25/median/p75/max [0, 4, 8, 12, 13]; zero bins 536
+  week: 44603 games; bins in window min/p25/median/p75/max [0, 1, 3, 9, 57]; zero bins 6452
+  games with window not complete at 2026-11-07: 3489 (release dates 2025-11-08 to 2025-12-31)
+  DiD treated games with incomplete window: 163; Table D2 keeps only reviews_window_complete & hist_fetched -> 5788 games before the previous-game filter; incomplete games in Table D2: 0 by construction
