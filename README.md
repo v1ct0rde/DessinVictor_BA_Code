@@ -132,3 +132,22 @@ category fixed effects, price and prior-release classes (column 3), SEs clustere
 ## Not included
 - API keys (.env): not needed; all endpoints used by the collection are public.
 
+## HonestDiD sensitivity analysis (Appendix B)
+
+Robust confidence intervals for the event-study effects under violations of parallel trends (Rambachan & Roth 2023),
+based on the unconditional event study (Table B1, column 1; Figure 4).
+
+1. `03_Analysis/10_honestdid_export.py` (part of `run_all.py`) writes the 2018–2021 and 2023–2025 coefficients and
+   their developer-clustered covariance to `03_Robustness_and_checks/honestdid_es_{beta,vcov}.csv`.
+2. `03_Analysis/11_honestdid.R` is run separately with R (packages HonestDiD, highs, ggplot2; about 5 minutes):
+   `Rscript 02_Code/03_Analysis/11_honestdid.R` from the repository root.
+
+| Output | Content |
+|---|---|
+| `01_Tables/Table_B4_honestdid.csv` | robust 95% CIs (pp) for the average 2024–25 effect, relative magnitudes M̄ = 0–2 and smoothness M = 0–0.02 |
+| `01_Tables/Table_B4_honestdid_breakdown.csv` | breakdown values for the average 2024–25 effect and each post year |
+| `02_Figures/Figure_B2_honestdid_rm.png`, `Figure_B3_honestdid_sd.png` | sensitivity plots |
+| `03_Robustness_and_checks/honestdid_ci.csv` | all CIs, all targets |
+
+Breakdown values for the average 2024–25 effect: M̄ = 0.61 and M = 0.005 (0.5 pp per year²).
+
